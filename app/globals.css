@@ -1,0 +1,261 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-inter), 'Helvetica Neue', sans-serif;
+  --font-heading: var(--font-cormorant), 'Georgia', serif;
+  --font-mono: var(--font-geist-mono), monospace;
+
+  --color-background: #000000;
+  --color-foreground: #ffffff;
+  --color-card: #0a0a0a;
+  --color-card-foreground: #ffffff;
+  --color-popover: #0a0a0a;
+  --color-popover-foreground: #ffffff;
+  --color-primary: #ffffff;
+  --color-primary-foreground: #000000;
+  --color-secondary: #111111;
+  --color-secondary-foreground: #ffffff;
+  --color-muted: #1a1a1a;
+  --color-muted-foreground: #888888;
+  --color-accent: #c8c8c8;
+  --color-accent-foreground: #000000;
+  --color-chrome: #d4d4d4;
+  --color-chrome-dim: #888888;
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-input: rgba(255, 255, 255, 0.06);
+  --color-ring: rgba(255, 255, 255, 0.3);
+  --color-destructive: oklch(0.577 0.245 27.325);
+  --radius: 0rem;
+
+  --color-sidebar: #0a0a0a;
+  --color-sidebar-foreground: #ffffff;
+  --color-sidebar-primary: #ffffff;
+  --color-sidebar-primary-foreground: #000000;
+  --color-sidebar-accent: #1a1a1a;
+  --color-sidebar-accent-foreground: #ffffff;
+  --color-sidebar-border: rgba(255, 255, 255, 0.08);
+  --color-sidebar-ring: rgba(255, 255, 255, 0.3);
+}
+
+:root {
+  color-scheme: dark;
+  --background: #000000;
+  --foreground: #ffffff;
+  --card: #0a0a0a;
+  --card-foreground: #ffffff;
+  --popover: #0a0a0a;
+  --popover-foreground: #ffffff;
+  --primary: #ffffff;
+  --primary-foreground: #000000;
+  --secondary: #111111;
+  --secondary-foreground: #ffffff;
+  --muted: #1a1a1a;
+  --muted-foreground: #888888;
+  --accent: #c8c8c8;
+  --accent-foreground: #000000;
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: rgba(255, 255, 255, 0.08);
+  --input: rgba(255, 255, 255, 0.06);
+  --ring: rgba(255, 255, 255, 0.3);
+  --radius: 0rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  .font-heading {
+    font-family: var(--font-heading);
+  }
+  .font-sans {
+    font-family: var(--font-sans);
+  }
+
+  /* Chrome text shimmer */
+  .chrome-text {
+    background: linear-gradient(
+      135deg,
+      #888 0%,
+      #fff 30%,
+      #aaa 50%,
+      #fff 70%,
+      #888 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Animated chrome shimmer — moves highlight across */
+  .chrome-shimmer {
+    background: linear-gradient(
+      105deg,
+      #555 0%,
+      #999 20%,
+      #fff 40%,
+      #ccc 55%,
+      #888 70%,
+      #aaa 85%,
+      #666 100%
+    );
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: chromeSweep 4s ease-in-out infinite;
+  }
+
+  @keyframes chromeSweep {
+    0%   { background-position: 200% center; }
+    100% { background-position: -200% center; }
+  }
+
+  /* Chrome horizontal divider */
+  .chrome-divider {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(180, 180, 180, 0.08) 15%,
+      rgba(220, 220, 220, 0.35) 40%,
+      rgba(255, 255, 255, 0.5) 50%,
+      rgba(220, 220, 220, 0.35) 60%,
+      rgba(180, 180, 180, 0.08) 85%,
+      transparent 100%
+    );
+  }
+
+  /* Chrome vertical accent line */
+  .chrome-line-v {
+    width: 1px;
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      rgba(200, 200, 200, 0.4) 30%,
+      rgba(255, 255, 255, 0.6) 50%,
+      rgba(200, 200, 200, 0.4) 70%,
+      transparent 100%
+    );
+  }
+
+  /* Light sweep animation (for hero) */
+  @keyframes lightSweep {
+    0%   { transform: translateX(-120%) skewX(-20deg); opacity: 0; }
+    10%  { opacity: 1; }
+    90%  { opacity: 1; }
+    100% { transform: translateX(120%) skewX(-20deg); opacity: 0; }
+  }
+
+  .hero-light-sweep {
+    animation: lightSweep 2.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    animation-delay: 1.4s;
+  }
+
+  /* Floating chrome orb pulse */
+  @keyframes orbFloat {
+    0%, 100% { transform: translateY(0px) scale(1); opacity: 0.18; }
+    50%       { transform: translateY(-12px) scale(1.04); opacity: 0.26; }
+  }
+
+  .chrome-orb {
+    animation: orbFloat 7s ease-in-out infinite;
+  }
+
+  .chrome-orb-delayed {
+    animation: orbFloat 9s ease-in-out infinite;
+    animation-delay: -3s;
+  }
+
+  /* Fade-in animation */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    animation: fadeInUp 1s ease forwards;
+  }
+
+  .fade-in-slow {
+    opacity: 0;
+    animation: fadeIn 2s ease forwards;
+  }
+
+  @keyframes fadeInUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeIn {
+    to {
+      opacity: 1;
+    }
+  }
+
+  /* Staggered delays */
+  .delay-100  { animation-delay: 0.1s; }
+  .delay-200  { animation-delay: 0.2s; }
+  .delay-300  { animation-delay: 0.3s; }
+  .delay-400  { animation-delay: 0.4s; }
+  .delay-500  { animation-delay: 0.5s; }
+  .delay-600  { animation-delay: 0.6s; }
+  .delay-700  { animation-delay: 0.7s; }
+  .delay-800  { animation-delay: 0.8s; }
+  .delay-1000 { animation-delay: 1s; }
+  .delay-1200 { animation-delay: 1.2s; }
+
+  /* Divider line */
+  .divider {
+    @apply w-px h-12 bg-white/20;
+  }
+
+  /* Letter-spacing utilities */
+  .tracking-widest-plus {
+    letter-spacing: 0.35em;
+  }
+  .tracking-ultra {
+    letter-spacing: 0.5em;
+  }
+
+  /* Extra duration utilities */
+  .duration-400  { transition-duration: 400ms; }
+  .duration-600  { transition-duration: 600ms; }
+  .duration-700  { transition-duration: 700ms; }
+
+  /* Hairline border used in form inputs */
+  .border-white\/8 {
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 2px;
+}
+::-webkit-scrollbar-track {
+  background: #000;
+}
+::-webkit-scrollbar-thumb {
+  background: #333;
+}
+
+/* Selection */
+::selection {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
